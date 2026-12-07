@@ -24,7 +24,7 @@
             <div class="bg-indigo-600 p-2 rounded-lg">
                 <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
             </div>
-            <h1 class="font-bold text-lg tracking-tight">Plataforma de <span class="text-indigo-400">Aprendizado</span></h1>
+            <h1 class="font-bold text-lg tracking-tight">Curso <span class="text-indigo-400">Montador</span></h1>
         </div>
         <div class="flex items-center gap-4">
             <span class="text-sm text-gray-400 hidden md:block">Progresso: <span id="progress-text">0%</span></span>
@@ -43,7 +43,7 @@
         <section class="flex-1 p-4 lg:p-8 overflow-y-auto">
             <div class="max-w-5xl mx-auto">
                 <div class="video-container rounded-2xl shadow-2xl bg-black border border-gray-800">
-                    <iframe id="main-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    <iframe id="main-video" src="https://iframe.mediadelivery.net/embed/834846/2acb6060-e97f-439d-8e28-e8012d4f9971" allowfullscreen></iframe>
                 </div>
                 
                 <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -82,24 +82,23 @@
     </main>
 
     <script>
-        // Configuração das 16 aulas
+        // Aulas do Curso Montador — vídeos Bunny Stream na ordem cronológica enviada
         const lessons = [
-            { id: 1, title: "Introdução ao Curso", desc: "Boas vindas e visão geral do cronograma.", url: "https://www.youtube.com/embed/vLpS_S_8X-s" },
-            { id: 2, title: "Fundamentos Básicos", desc: "Entendendo os conceitos essenciais.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 3, title: "Configuração do Ambiente", desc: "Instalando as ferramentas necessárias.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 4, title: "Primeiros Passos Práticos", desc: "Mão na massa com o primeiro exercício.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 5, title: "Aprofundando a Teoria", desc: "Análise detalhada dos processos.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 6, title: "Técnicas Avançadas I", desc: "Otimizando a performance do trabalho.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 7, title: "Técnicas Avançadas II", desc: "Resolução de problemas complexos.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 8, title: "Estudo de Caso 01", desc: "Análise de um projeto real.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 9, title: "Fluxo de Trabalho Eficiente", desc: "Como organizar sua rotina produtiva.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 10, title: "Ferramentas Complementares", desc: "Softwares que aceleram a entrega.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 11, title: "Erros Comuns e Como Evitar", desc: "O guia de sobrevivência do iniciante.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 12, title: "Estratégias de Mercado", desc: "Como precificar e vender seu serviço.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 13, title: "Atendimento ao Cliente", desc: "Comunicação e fechamento de contratos.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 14, title: "Projeto Final - Parte 1", desc: "Planejamento e estrutura do projeto.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 15, title: "Projeto Final - Parte 2", desc: "Execução e finalização dos detalhes.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
-            { id: 16, title: "Conclusão e Certificação", desc: "Próximos passos e encerramento.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 1, title: "Aula 01", desc: "Curso Montador — aula 1 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/2acb6060-e97f-439d-8e28-e8012d4f9971" },
+            { id: 2, title: "Aula 02", desc: "Curso Montador — aula 2 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/833e73fd-396f-4e97-a42e-091cd8511c0b" },
+            { id: 3, title: "Aula 03", desc: "Curso Montador — aula 3 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/08e19138-b5f9-4a38-ad6d-716292784f6b" },
+            { id: 4, title: "Aula 04", desc: "Curso Montador — aula 4 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/f5249f24-dbda-4991-b606-49ac467d97d3" },
+            { id: 5, title: "Aula 05", desc: "Curso Montador — aula 5 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/dd915893-3dc7-4158-9846-f2ff2b16c1bb" },
+            { id: 6, title: "Aula 06", desc: "Curso Montador — aula 6 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/536a6c8a-0a53-4ba3-bbdd-83b4844b3d73" },
+            { id: 7, title: "Aula 07", desc: "Curso Montador — aula 7 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/42dcb7b0-53d3-4f9d-b776-3d72a318d7e0" },
+            { id: 8, title: "Aula 08", desc: "Curso Montador — aula 8 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/d0c58689-cfdc-4168-8f79-005d0726a282" },
+            { id: 9, title: "Aula 09", desc: "Curso Montador — aula 9 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/48a28b40-18f0-4a6c-9ca0-28bccd87d6bd" },
+            { id: 10, title: "Aula 10", desc: "Curso Montador — aula 10 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/2217a4d6-8182-43d5-8f80-0f694dec7d23" },
+            { id: 11, title: "Aula 11", desc: "Curso Montador — aula 11 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/45c08c5e-143b-44c7-9c12-7bbb96f67e11" },
+            { id: 12, title: "Aula 12", desc: "Curso Montador — aula 12 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/20ff9d4c-6834-445a-aec0-4b1e0adb0ce9" },
+            { id: 13, title: "Aula 13", desc: "Curso Montador — aula 13 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/b378227f-e3ad-41ee-a607-1c6a6d2de14c" },
+            { id: 14, title: "Aula 14", desc: "Curso Montador — aula 14 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/ef9ccedd-0518-41a9-b9de-ec4964b491af" },
+            { id: 15, title: "Aula 15", desc: "Curso Montador — aula 15 de 15.", url: "https://iframe.mediadelivery.net/embed/834846/ddf47e32-051c-4175-969b-1a15771691dc" }
         ];
 
         let currentLessonId = 1;
