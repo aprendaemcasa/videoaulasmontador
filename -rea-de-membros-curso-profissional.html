@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Membros | Curso Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1f2937; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 10px; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="h-16 border-b border-gray-800 bg-gray-900 flex items-center justify-between px-6 sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="bg-indigo-600 p-2 rounded-lg">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+            </div>
+            <h1 class="font-bold text-lg tracking-tight">Plataforma de <span class="text-indigo-400">Aprendizado</span></h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-sm text-gray-400 hidden md:block">Progresso: <span id="progress-text">0%</span></span>
+            <div class="w-32 h-2 bg-gray-800 rounded-full overflow-hidden hidden md:block">
+                <div id="progress-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <button class="p-2 hover:bg-gray-800 rounded-full transition-colors">
+                <i data-lucide="user" class="w-5 h-5 text-gray-400"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Video Player Section -->
+        <section class="flex-1 p-4 lg:p-8 overflow-y-auto">
+            <div class="max-w-5xl mx-auto">
+                <div class="video-container rounded-2xl shadow-2xl bg-black border border-gray-800">
+                    <iframe id="main-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                </div>
+                
+                <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 id="video-title" class="text-2xl font-bold text-white">Carregando aula...</h2>
+                        <p id="video-desc" class="text-gray-400 mt-1">Selecione uma aula na lateral para começar.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="markAsComplete()" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium transition-all active:scale-95">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            Concluir Aula
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-gray-900 border border-gray-800 rounded-xl">
+                    <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-indigo-400"></i>
+                        Materiais de Apoio
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="#" class="flex items-center gap-3 p-3 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors text-sm text-gray-300">
+                            <i data-lucide="download" class="w-4 h-4"></i> PDF da Aula
+                        </a>
+                        <a href="#" class="flex items-center gap-3 p-3 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors text-sm text-gray-300">
+                            <i data-lucide="link" class="w-4 h-4"></i> Links Úteis
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sidebar Playlist -->
+        <aside class="w-full lg:w-96 bg-gray-900 border-l border-gray-800 flex flex-col h-full">
+            <div class="p-4 border-b border-gray-800">
+                <h3 class="font-bold text-gray-300 flex items-center gap-2">
+                    <i data-lucide="play-circle" class="w-5 h-5 text-indigo-400"></i>
+                    Conteúdo do Curso
+                </h3>
+            </div>
+            
+            <div id="playlist" class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
+                <!-- Aulas serão injetadas via JS -->
+            </div>
+
+            <div class="p-4 bg-gray-950 border-t border-gray-800 text-center">
+                <p class="text-xs text-gray-500">© 2026 Plataforma de Ensino</p>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // Configuração das 16 aulas
+        const lessons = [
+            { id: 1, title: "Introdução ao Curso", desc: "Boas vindas e visão geral do cronograma.", url: "https://www.youtube.com/embed/vLpS_S_8X-s" },
+            { id: 2, title: "Fundamentos Básicos", desc: "Entendendo os conceitos essenciais.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 3, title: "Configuração do Ambiente", desc: "Instalando as ferramentas necessárias.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 4, title: "Primeiros Passos Práticos", desc: "Mão na massa com o primeiro exercício.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 5, title: "Aprofundando a Teoria", desc: "Análise detalhada dos processos.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 6, title: "Técnicas Avançadas I", desc: "Otimizando a performance do trabalho.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 7, title: "Técnicas Avançadas II", desc: "Resolução de problemas complexos.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 8, title: "Estudo de Caso 01", desc: "Análise de um projeto real.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 9, title: "Fluxo de Trabalho Eficiente", desc: "Como organizar sua rotina produtiva.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 10, title: "Ferramentas Complementares", desc: "Softwares que aceleram a entrega.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 11, title: "Erros Comuns e Como Evitar", desc: "O guia de sobrevivência do iniciante.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 12, title: "Estratégias de Mercado", desc: "Como precificar e vender seu serviço.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 13, title: "Atendimento ao Cliente", desc: "Comunicação e fechamento de contratos.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 14, title: "Projeto Final - Parte 1", desc: "Planejamento e estrutura do projeto.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 15, title: "Projeto Final - Parte 2", desc: "Execução e finalização dos detalhes.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+            { id: 16, title: "Conclusão e Certificação", desc: "Próximos passos e encerramento.", url: "https://www.youtube.com/embed/S_S_S_S_S_S" },
+        ];
+
+        let currentLessonId = 1;
+        let completedLessons = JSON.parse(localStorage.getItem('completedLessons')) || [];
+
+        function init() {
+            const playlistEl = document.getElementById('playlist');
+            
+            lessons.forEach(lesson => {
+                const isCompleted = completedLessons.includes(lesson.id);
+                const btn = document.createElement('button');
+                btn.id = `lesson-btn-${lesson.id}`;
+                btn.className = `w-full flex items-start gap-3 p-3 rounded-lg transition-all text-left group ${lesson.id === 1 ? 'bg-indigo-600/20 border border-indigo-500/50' : 'hover:bg-gray-800 border border-transparent'}`;
+                btn.onclick = () => loadLesson(lesson.id);
+                
+                btn.innerHTML = `
+                    <div class="mt-1">
+                        <i data-lucide="${isCompleted ? 'check-circle' : 'circle'}" class="w-4 h-4 ${isCompleted ? 'text-green-400' : 'text-gray-500 group-hover:text-gray-300'}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium ${lesson.id === 1 ? 'text-indigo-300' : 'text-gray-300'}">${lesson.id}. ${lesson.title}</p>
+                        <p class="text-xs text-gray-500 line-clamp-1">${lesson.desc}</p>
+                    </div>
+                `;
+                playlistEl.appendChild(btn);
+            });
+
+            loadLesson(1);
+            updateProgress();
+            lucide.createIcons();
+        }
+
+        function loadLesson(id) {
+            currentLessonId = id;
+            const lesson = lessons.find(l => l.id === id);
+            
+            // Update UI
+            document.getElementById('main-video').src = lesson.url;
+            document.getElementById('video-title').innerText = `${lesson.id}. ${lesson.title}`;
+            document.getElementById('video-desc').innerText = lesson.desc;
+
+            // Update Playlist Styles
+            document.querySelectorAll('#playlist button').forEach(btn => {
+                btn.classList.remove('bg-indigo-600/20', 'border-indigo-500/50');
+                btn.classList.add('hover:bg-gray-800', 'border-transparent');
+            });
+            
+            const activeBtn = document.getElementById(`lesson-btn-${id}`);
+            activeBtn.classList.add('bg-indigo-600/20', 'border-indigo-500/50');
+            activeBtn.classList.remove('hover:bg-gray-800', 'border-transparent');
+        }
+
+        function markAsComplete() {
+            if (!completedLessons.includes(currentLessonId)) {
+                completedLessons.push(currentLessonId);
+                localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+                
+                // Update icon in playlist
+                const btn = document.getElementById(`lesson-btn-${currentLessonId}`);
+                const iconContainer = btn.querySelector('div');
+                iconContainer.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>`;
+                lucide.createIcons();
+                
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const percent = Math.round((completedLessons.length / lessons.length) * 100);
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-text').innerText = `${percent}%`;
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
